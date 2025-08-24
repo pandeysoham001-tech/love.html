@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You Love Me? ❤️</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: pink;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .popup {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+      max-width: 350px;
+    }
+    button {
+      margin: 8px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .yes { background: #ff4d6d; color: white; }
+    .no { background: #444; color: white; }
+    input {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #aaa;
+      width: 90%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="popup" id="popup">
+  <h2>Do you love me? 💕</h2>
+  <button class="yes" onclick="yesAnswer()">Yes</button>
+  <button class="no" onclick="noAnswer()">No</button>
+</div>
+
+<script>
+function yesAnswer() {
+  document.getElementById("popup").innerHTML = "<h2>😘 I love you too pagal ❤️</h2>";
+}
+
+function noAnswer() {
+  document.getElementById("popup").innerHTML = `
+    <h2>You have to love me 😏</h2>
+    <button class="yes" onclick="yesAnswer()">Ok ok</button>
+    <button class="no" onclick="whyQuestion()">No I don't</button>
+  `;
+}
+
+function whyQuestion() {
+  document.getElementById("popup").innerHTML = `
+    <h2>Why? 🤔</h2>
+    <input type="text" id="reason" placeholder="type here..." />
+    <br><br>
+    <button class="yes" onclick="angryResponse()">Submit</button>
+  `;
+}
+
+function angryResponse() {
+  let reason = document.getElementById("reason").value;
+  document.getElementById("popup").innerHTML = `
+    <h2>I don't care 😡<br> Just say "I love you"</h2>
+    <button class="yes" onclick="yesAnswer()">Ok love you too</button>
+  `;
+}
+</script>
+
+</body>
+</html>
